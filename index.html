@@ -1878,6 +1878,36 @@ details{padding:0 1.7rem}summary{padding:1.4rem 0}details p{padding-bottom:1.6re
 @media(max-width:560px){#wf{grid-template-columns:1fr}}
 </style><style id="fix-email">a[href^="mailto:"]{word-break:normal!important;overflow-wrap:normal!important}@media(max-width:420px){.ctr a[href^="mailto:"]{font-size:.92em}}</style>
 <style id="fix-jump">#jump.jump{z-index:1!important;background:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:none!important;top:calc(var(--navh,96px) + 16px)!important}#nav{z-index:60}</style>
+<style id="phone-layout">
+/* Phone layout (700px and below). Desktop and tablet are unchanged. */
+@media (max-width:700px){
+  /* header: the tab row tucks away while scrolling down and comes back on scroll up, so the page gets the screen */
+  #nav .mtabs{max-height:64px;transition:max-height .28s var(--ease),opacity .2s,padding .28s}
+  #nav.cmp .mtabs{max-height:0;opacity:0;padding-top:0;padding-bottom:0;pointer-events:none}
+  /* menu button matches the search button (no folded corner) */
+  #mb.btn{width:46px;height:46px;min-height:46px;padding:0;border-radius:12px;background:var(--warm2);box-shadow:none;justify-content:center}
+  #mb.btn::before,#mb.btn::after{display:none!important}
+  /* hero buttons: full width, one under the other */
+  .hero .acts{display:grid!important;grid-template-columns:1fr;gap:10px}
+  .hero .acts .pgw,.hero .acts .btn{width:100%}
+  .hero .acts .btn{justify-content:center}
+  .hero .acts .pgs{display:none}
+  /* bottom bar: one line each, slimmer; no separate back-to-top button over it */
+  .mc a{white-space:nowrap;min-height:44px}
+  .totop{display:none!important}
+  /* reviews: swipe one card at a time instead of a moving strip that cuts the text off */
+  .mq{-webkit-mask:none!important;mask:none!important;overflow:visible!important}
+  .mq .trk{animation:none!important;overflow-x:auto;width:auto!important;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:0 20px;scroll-padding:0 20px}
+  .mq .trk::-webkit-scrollbar{display:none}
+  .mq .trk>[aria-hidden="true"]{display:none!important}
+  .mq .rv{width:84vw!important;scroll-snap-align:start}
+  #mqp{display:none}
+  /* sideways card rows snap to a card */
+  .tl{scroll-snap-type:x mandatory}.tl>*{scroll-snap-align:start}
+  /* footer: email on one line, links spaced evenly */
+  .ft2 a[href^="mailto:"]{font-size:.9rem;white-space:nowrap}
+}
+</style>
 <style id="phone-polish">
 /* Phones (iPhone and Android): same content, tuned for a small touch screen. Desktop is unchanged. */
 @supports (height:100dvh){.dr{max-height:calc(100dvh - 78px)}.pdlg{height:min(92dvh,900px)}}
@@ -2590,7 +2620,7 @@ details{padding:0 1.7rem}summary{padding:1.4rem 0}details p{padding-bottom:1.6re
   </div>
 </footer>
 <a class="fcta btn b2" id="fcta" href="https://ucatcompleteguidance.com/diagnostic-test/" target="_blank" rel="noopener">Try the free diagnostic test <span class="ar">→</span></a>
-<div class="mc" id="mc"><a href="#enquire">Free Consultation</a><a href="https://ucatcompleteguidance.com/diagnostic-test/" target="_blank" rel="noopener">Try the free diagnostic test</a></div>
+<div class="mc" id="mc"><a href="#enquire">Free Consultation</a><a href="https://ucatcompleteguidance.com/diagnostic-test/" target="_blank" rel="noopener">Free diagnostic test</a></div>
 <div class="cur" id="cur" aria-hidden="true"><div class="c1"></div></div>
 <button class="totop" id="totop" aria-label="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
 <div class="toast" id="toast" role="status" aria-live="polite"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span></span></div>
@@ -3126,5 +3156,8 @@ const re=()=>{measure();if(still&&G)put(G.x1+1,G.y+4,1)};
 new ResizeObserver(re).observe(c);if(document.fonts)document.fonts.ready.then(re);t.addEventListener('load',re);
 new IntersectionObserver(e=>go(e[e.length-1].isIntersecting)).observe(c)})();
 </script>
+<script id="phone-nav">(function(){var n=document.getElementById('nav'),y0=scrollY,tick=0;
+function f(){tick=0;var y=scrollY;if(innerWidth>700||y<120||document.getElementById('dr').classList.contains('open')){n.classList.remove('cmp');}else if(y>y0+6){n.classList.add('cmp');}else if(y<y0-6){n.classList.remove('cmp');}y0=y;}
+addEventListener('scroll',function(){if(!tick){tick=1;requestAnimationFrame(f);}},{passive:true});addEventListener('hashchange',function(){n.classList.remove('cmp');});})();</script>
 </body>
 </html>
