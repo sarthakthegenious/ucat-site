@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="color-scheme" content="light">
 <style>html,body{background:#f3f1ec;color-scheme:light}</style>
-<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png"><link rel="icon" href="/favicon.ico" sizes="any"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest">
+<link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png"><link rel="icon" href="favicon.ico" sizes="any"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="manifest" href="site.webmanifest">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
 <title>UCAT Tutoring Australia | UCAT Complete Guidance</title>
@@ -3089,7 +3089,7 @@ document.querySelectorAll('.page[data-page^="article-"]').forEach(pg=>{const art
 document.querySelectorAll('.rc[href^="#article-"]').forEach(c=>{const m=mins[c.getAttribute('href').slice(1)];const s=c.querySelector('small');if(m&&s&&!c.querySelector('.rt'))s.insertAdjacentHTML('afterend',`<span class="rt">${clk}${m} min read</span>`)})})();
 
 (()=>{const d=document.getElementById('pdlg'),f=document.getElementById('pdlg-f');if(!d)return;let last=null;
-const open=()=>{last=document.activeElement;if(!f.src){f.addEventListener('load',()=>{if(d.open)d.querySelector('.pdlg-x').focus()},{once:true});f.src='/portal-preview.html'}if(d.showModal)d.showModal();else d.setAttribute('open','');document.documentElement.classList.add('pd-open');d.querySelector('.pdlg-x').focus()};
+const open=()=>{last=document.activeElement;if(!f.src){f.addEventListener('load',()=>{if(d.open)d.querySelector('.pdlg-x').focus()},{once:true});f.src='portal-preview.html'}if(d.showModal)d.showModal();else d.setAttribute('open','');document.documentElement.classList.add('pd-open');d.querySelector('.pdlg-x').focus()};
 const close=()=>{d.close?d.close():d.removeAttribute('open')};
 d.addEventListener('close',()=>{document.documentElement.classList.remove('pd-open');last&&last.focus&&last.focus()});
 document.querySelectorAll('[data-portal-demo]').forEach(b=>b.addEventListener('click',open));
