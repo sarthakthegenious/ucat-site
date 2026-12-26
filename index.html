@@ -1905,7 +1905,23 @@ details{padding:0 1.7rem}summary{padding:1.4rem 0}details p{padding-bottom:1.6re
   /* sideways card rows snap to a card */
   .tl{scroll-snap-type:x mandatory}.tl>*{scroll-snap-align:start}
   /* footer: email on one line, links spaced evenly */
-  .ft2 a[href^="mailto:"]{font-size:.9rem;white-space:nowrap}
+  .ft2 a[href^="mailto:"]{font-size:.88rem!important;white-space:nowrap!important}
+}
+</style>
+<style id="phone-lite">
+/* Phones: the same messages and buttons, without the decorative extras, so the home page is quicker to scroll. */
+@media (max-width:700px){
+  #portal-home .ptz-st,#portal-home .ptz-v{display:none!important}   /* stacked screenshots; "Explore the portal" stays */
+  .dkc .cw2{display:none!important}                                     /* bell curve; the two score cards stay */
+  #workshop-home .pgc{display:none!important}                           /* poster image; workshop details and button stay */
+  #comp #hpen,#comp .paper2{display:none!important}                     /* doodle pen and second paper behind the hero card */
+  #portal-home .sec,#portal-home{padding-bottom:clamp(28px,6vw,48px)}
+  .ft2 .igf{display:none!important}                                     /* Instagram post cards; Follow on Instagram stays */
+  /* footer link lists as compact chips instead of long columns */
+  .ft2 .fg>div:nth-child(2) ul,.ft2 .fg>div:nth-child(3) ul{display:flex;flex-wrap:wrap;gap:8px}
+  .ft2 .fg>div:nth-child(2) li,.ft2 .fg>div:nth-child(3) li{margin:0}
+  .ft2 .fg>div:nth-child(2) li a,.ft2 .fg>div:nth-child(3) li a{display:inline-block;padding:.45rem .8rem!important;background:var(--warm2);border-radius:999px;font-size:.88rem;line-height:1.2}
+  #trk2{display:none!important}                                         /* its reviews join the first row on phones */
 }
 </style>
 <style id="phone-polish">
@@ -2844,6 +2860,9 @@ const onIn=el=>{
 };
 const revealObs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){onIn(e.target);revealObs.unobserve(e.target)}}),{threshold:0,rootMargin:'0px 0px -10% 0px'});
 document.querySelectorAll('[data-r]').forEach(el=>revealObs.observe(el));
+ const sweep=()=>{const vh=innerHeight;document.querySelectorAll('[data-r]:not(.in)').forEach(el=>{const r=el.getBoundingClientRect();if(r.height&&r.top<vh&&r.bottom>0){onIn(el);revealObs.unobserve(el)}})};
+ let swq=0;const sweepSoon=()=>{if(!swq){swq=1;requestAnimationFrame(()=>{swq=0;sweep()})}};
+ [0,120,400,1000].forEach(t=>setTimeout(sweep,t));addEventListener('load',sweep);addEventListener('pageshow',sweep);addEventListener('resize',sweepSoon,{passive:true});addEventListener('scroll',sweepSoon,{passive:true});addEventListener('hashchange',()=>setTimeout(sweep,60));document.addEventListener('visibilitychange',sweep);
 
 
 
@@ -3156,6 +3175,8 @@ const re=()=>{measure();if(still&&G)put(G.x1+1,G.y+4,1)};
 new ResizeObserver(re).observe(c);if(document.fonts)document.fonts.ready.then(re);t.addEventListener('load',re);
 new IntersectionObserver(e=>go(e[e.length-1].isIntersecting)).observe(c)})();
 </script>
+<script id="phone-reviews">(function(){if(innerWidth>700)return;var a=document.getElementById('trk1'),b=document.getElementById('trk2');if(!a||!b)return;
+[].slice.call(b.children).forEach(function(k){if(k.getAttribute('aria-hidden')!=='true')a.appendChild(k);});})();</script>
 <script id="phone-nav">(function(){var n=document.getElementById('nav'),y0=scrollY,tick=0;
 function f(){tick=0;var y=scrollY;if(innerWidth>700||y<120||document.getElementById('dr').classList.contains('open')){n.classList.remove('cmp');}else if(y>y0+6){n.classList.add('cmp');}else if(y<y0-6){n.classList.remove('cmp');}y0=y;}
 addEventListener('scroll',function(){if(!tick){tick=1;requestAnimationFrame(f);}},{passive:true});addEventListener('hashchange',function(){n.classList.remove('cmp');});})();</script>
