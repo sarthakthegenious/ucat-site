@@ -1934,13 +1934,21 @@ details{padding:0 1.7rem}summary{padding:1.4rem 0}details p{padding-bottom:1.6re
 }
 </style>
 <style id="hook-fix">
-/* hero statistic: the figure on one line ("93rd percentile"), the explanation underneath, all left-aligned */
-.hook{display:grid!important;grid-template-columns:auto;justify-items:start;gap:.45rem!important;max-width:560px!important}
-.hook>b{display:flex!important;align-items:baseline;gap:.45rem;line-height:1}
-.hook>b small{display:inline;margin:0;font-size:1.15rem;font-weight:700;letter-spacing:-.01em;color:var(--ambd)}
-.hook span{display:block;max-width:44ch}
-.hook strong{display:inline;font-size:inherit;color:var(--blk);font-weight:700}
+.hook{display:block!important;width:fit-content;max-width:520px!important;margin-top:2.2rem!important;padding:1.1rem 1.4rem 1.2rem;background:var(--wh,#fff);border:1px solid rgba(0,0,0,.08);border-left:4px solid var(--amb,#f2a516);border-radius:4px 14px 14px 4px;box-shadow:0 10px 30px -18px rgba(0,0,0,.35);color:var(--mut);text-decoration:none;transition:transform .2s,box-shadow .2s}
+.hook:hover{transform:translateY(-2px);box-shadow:0 16px 34px -18px rgba(0,0,0,.4)}
+.hook .hk-cap{display:block;font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin-bottom:.7rem}
+.hook .hk-row{display:flex;align-items:center;gap:1.4rem}
+.hook .hk-main{display:flex;flex-direction:column;align-items:flex-start;padding-right:1.4rem;border-right:1px solid rgba(0,0,0,.1)}
+.hook .hk-main b{font-size:clamp(3rem,4.6vw,4rem)!important;font-weight:800;line-height:.9;letter-spacing:-.04em;color:var(--ambd)}
+.hook .hk-main sup{font-size:.4em;letter-spacing:0;vertical-align:.95em;margin-left:.04em}
+.hook em{font-style:normal;font-size:.82rem;font-weight:600;color:var(--mut);margin-top:.3rem}
+.hook .hk-side{display:grid;gap:.7rem}
+.hook .hk-it{display:flex;align-items:baseline;gap:.55rem}
+.hook .hk-it b{font-size:1.45rem;font-weight:800;letter-spacing:-.02em;color:var(--blk);min-width:3.6ch}
+.hook .hk-it em{margin:0}
+@media(max-width:700px){.hook{padding:1rem 1.1rem}.hook .hk-row{gap:1rem}.hook .hk-main{padding-right:1rem}.hook .hk-main b{font-size:2.8rem!important}.hook .hk-it b{font-size:1.2rem}.hook .hk-it{flex-direction:column;gap:0}.hook .hk-side{gap:.5rem}}
 </style>
+
 <style id="plain-shapes">
 /* Folded corners stay on standalone buttons (hero, sections, forms). Buttons that sit together in the header
    and the menu are plain rounded, so the page doesn't repeat the same corner everywhere. */
@@ -2042,7 +2050,13 @@ details{padding:0 1.7rem}summary{padding:1.4rem 0}details p{padding-bottom:1.6re
         <span class="pgw hgo"><svg class="pgs" viewBox="0 0 40 40" aria-hidden="true"><g filter="url(#hand)"><path d="M20 4v9M6 12l7 5M34 11l-7 6"/></g></svg><a class="btn b1 ptz-go" href="#enquire"><span class="pgi" data-hic="chat"><svg class="hic " viewBox="0 0 64 64" aria-hidden="true"><g class="wa"><path class="w1" d="M11 18c6-7 30-8 38-2s6 22 0 27-30 7-37 2-7-20-1-27z"></path></g><g class="ink" filter="url(#hand)"><path d="M11 13h32c3 0 5 2 5 5v14c0 3-2 5-5 5H27l-8 7v-7h-8c-3 0-5-2-5-5V18c0-3 2-5 5-5z"></path><path d="M19.5 25l5 5 10-11"></path><path d="M55 7v6M52 10h6"></path></g></svg></span><span class="pgt">Book your free diagnostic consultation</span> <span class="ar">→</span></a></span>
         <a class="btn b3" href="https://ucatcompleteguidance.com/diagnostic-test/" target="_blank" rel="noopener">Try the free diagnostic test</a>
       </div>
-      <a class="hook" href="#scores" data-r style="--d:.3s"><b>93rd<small>percentile</small></b><span><strong>Our students' median UCAT score in 2026:</strong> 2,360, +410&nbsp;points above the national&nbsp;median.</span></a>
+      <a class="hook" href="#scores" data-r style="--d:.3s" aria-label="Our students' 2026 results: median at the 93rd percentile, median score 2,360, 410 points above the national median">
+        <span class="hk-cap">Our students' median UCAT result, 2026</span>
+        <span class="hk-row">
+          <span class="hk-main"><b>93<sup>rd</sup></b><em>percentile</em></span>
+          <span class="hk-side"><span class="hk-it"><b>2,360</b><em>median score</em></span><span class="hk-it"><b>+410</b><em>above national median</em></span></span>
+        </span>
+      </a>
     </div>
 
     <div class="comp" id="comp" aria-label="Example: a verbal reasoning question being marked up with strategy notes">
