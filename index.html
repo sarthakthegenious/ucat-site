@@ -1934,12 +1934,11 @@ details{padding:0 1.7rem}summary{padding:1.4rem 0}details p{padding-bottom:1.6re
 }
 </style>
 <style id="plain-shapes">
-/* Simpler shapes: buttons are plain rounded rectangles (no folded corner), the current menu item has a full outline,
-   and the logo always keeps its proportions. */
-.btn{clip-path:none!important;border-radius:12px}
-.btn::after{display:none!important}
-.btn.b3{box-shadow:inset 0 0 0 1.5px var(--blk)}
-.btn.b3:hover{box-shadow:inset 0 0 0 1.5px var(--blk)}
+/* Folded corners stay on standalone buttons (hero, sections, forms). Buttons that sit together in the header
+   and the menu are plain rounded, so the page doesn't repeat the same corner everywhere. */
+#nav .btn{clip-path:none!important;border-radius:12px}
+#nav .btn::after{display:none!important}
+#nav .btn.b3:not(#mb){box-shadow:inset 0 0 0 1.5px var(--blk)}
 .dr a.drb.on,.drb.on{box-shadow:inset 0 0 0 1.5px var(--blk)!important;background:var(--wh)}
 .dr a.drb.on b{color:var(--blk)}
 .logo img{flex:none;width:auto!important;height:36px;aspect-ratio:431/320;object-fit:contain}
