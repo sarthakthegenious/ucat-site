@@ -1884,6 +1884,15 @@ details{padding:0 1.7rem}summary{padding:1.4rem 0}details p{padding-bottom:1.6re
   /* header: the tab row tucks away while scrolling down and comes back on scroll up, so the page gets the screen */
   #nav .mtabs{max-height:64px;transition:max-height .28s var(--ease),opacity .2s,padding .28s}
   #nav.cmp .mtabs{max-height:0;opacity:0;padding-top:0;padding-bottom:0;pointer-events:none}
+  /* menu: Student Portal and Free Consultation first, compact rows, never taller than the screen */
+  #dr{max-height:calc(100dvh - 150px - env(safe-area-inset-bottom))!important;overscroll-behavior:contain;gap:6px!important}
+  #dr .drc{order:-1;grid-template-columns:1fr 1fr;margin:0 0 4px!important}
+  #dr .drc .btn{width:100%;justify-content:center;padding:0 .7rem!important;min-height:50px;font-size:.9rem;white-space:nowrap}
+  #dr .drc .btn .ar{display:none}
+  #dr .drb{padding:.8rem 1rem!important}
+  #dr .drb span{display:none}
+  body.dr-open .mc{transform:translateY(140%)!important}
+  #mtabs a.mt-portal{background:var(--amb,#f5a623);color:var(--blk)!important;font-weight:700}
   /* menu button matches the search button (no folded corner) */
   #mb.btn{width:46px;height:46px;min-height:46px;padding:0;border-radius:12px;background:var(--warm2);box-shadow:none;justify-content:center}
   #mb.btn::before,#mb.btn::after{display:none!important}
@@ -1924,9 +1933,20 @@ details{padding:0 1.7rem}summary{padding:1.4rem 0}details p{padding-bottom:1.6re
   #trk2{display:none!important}                                         /* its reviews join the first row on phones */
 }
 </style>
+<style id="plain-shapes">
+/* Simpler shapes: buttons are plain rounded rectangles (no folded corner), the current menu item has a full outline,
+   and the logo always keeps its proportions. */
+.btn{clip-path:none!important;border-radius:12px}
+.btn::after{display:none!important}
+.btn.b3{box-shadow:inset 0 0 0 1.5px var(--blk)}
+.btn.b3:hover{box-shadow:inset 0 0 0 1.5px var(--blk)}
+.dr a.drb.on,.drb.on{box-shadow:inset 0 0 0 1.5px var(--blk)!important;background:var(--wh)}
+.dr a.drb.on b{color:var(--blk)}
+.logo img{flex:none;width:auto!important;height:36px;aspect-ratio:431/320;object-fit:contain}
+</style>
 <style id="phone-polish">
 /* Phones (iPhone and Android): same content, tuned for a small touch screen. Desktop is unchanged. */
-@supports (height:100dvh){.dr{max-height:calc(100dvh - 78px)}.pdlg{height:min(92dvh,900px)}}
+@supports (height:100dvh){.pdlg{height:min(92dvh,900px)}}
 @media (max-width:640px){
   .hero .lead{line-height:1.6!important;font-size:1.02rem}
   .mc{bottom:calc(10px + env(safe-area-inset-bottom))!important}
@@ -1990,7 +2010,7 @@ details{padding:0 1.7rem}summary{padding:1.4rem 0}details p{padding-bottom:1.6re
     <a class="btn b1 hide-s" href="#enquire">Free Consultation</a>
     <button class="btn b3 sq mb" id="mb" aria-expanded="false" aria-controls="dr" aria-label="Open menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path class="mb1" d="M4 9h16"/><path class="mb2" d="M4 15h10"/></svg></button>
   </div>
-  <div class="mtabs" id="mtabs"><a href="#home" data-tab="home">Home</a><a href="#programme" data-tab="programme">Programme</a><a href="#reviews" data-tab="reviews">Reviews</a><a href="#about" data-tab="about">About</a><a href="#resources" data-tab="resources">Resources</a><a href="#faq" data-tab="faq">FAQ</a></div>
+  <div class="mtabs" id="mtabs"><a href="#home" data-tab="home">Home</a><a href="#programme" data-tab="programme">Programme</a><a href="#reviews" data-tab="reviews">Reviews</a><a href="#about" data-tab="about">About</a><a href="#resources" data-tab="resources">Resources</a><a href="#faq" data-tab="faq">FAQ</a><a class="mt-portal" href="https://portal.ucatcompleteguidance.com/" data-portal-link>Student Portal</a></div>
   <div class="dr" id="dr">
     <a class="drb" href="#home" data-tab="home"><b>Home</b></a>
     <a class="drb" href="#programme" data-tab="programme"><b>Programme</b><span>Personalised structure</span></a>
@@ -3177,8 +3197,10 @@ new IntersectionObserver(e=>go(e[e.length-1].isIntersecting)).observe(c)})();
 </script>
 <script id="phone-reviews">(function(){if(innerWidth>700)return;var a=document.getElementById('trk1'),b=document.getElementById('trk2');if(!a||!b)return;
 [].slice.call(b.children).forEach(function(k){if(k.getAttribute('aria-hidden')!=='true')a.appendChild(k);});})();</script>
-<script id="phone-nav">(function(){var n=document.getElementById('nav'),y0=scrollY,tick=0;
-function f(){tick=0;var y=scrollY;if(innerWidth>700||y<120||document.getElementById('dr').classList.contains('open')){n.classList.remove('cmp');}else if(y>y0+6){n.classList.add('cmp');}else if(y<y0-6){n.classList.remove('cmp');}y0=y;}
+<script id="phone-nav">(function(){var n=document.getElementById('nav'),dr=document.getElementById('dr'),y0=scrollY,up=0,tick=0;
+new MutationObserver(function(){document.body.classList.toggle('dr-open',dr.classList.contains('open'));}).observe(dr,{attributes:true,attributeFilter:['class']});
+function f(){tick=0;var y=scrollY,d=y-y0;y0=y;if(innerWidth>700||y<120||dr.classList.contains('open')){n.classList.remove('cmp');up=0;return;}
+if(d>2){up=0;n.classList.add('cmp');}else if(d<0){up-=d;if(up>24)n.classList.remove('cmp');}}
 addEventListener('scroll',function(){if(!tick){tick=1;requestAnimationFrame(f);}},{passive:true});addEventListener('hashchange',function(){n.classList.remove('cmp');});})();</script>
 </body>
 </html>
