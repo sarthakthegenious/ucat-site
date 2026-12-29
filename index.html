@@ -1933,6 +1933,26 @@ details{padding:0 1.7rem}summary{padding:1.4rem 0}details p{padding-bottom:1.6re
   #trk2{display:none!important}                                         /* its reviews join the first row on phones */
 }
 </style>
+<style id="hook-anim">
+.hook .hk-main b{position:relative;z-index:0}
+.hook .hk-main b::after{content:"";position:absolute;left:-.06em;right:-.06em;bottom:.08em;height:.26em;background:var(--amb,#f2a516);opacity:.35;z-index:-1;transform:scaleX(0);transform-origin:left;transition:transform .7s cubic-bezier(.6,0,.2,1) .5s}
+.hook.hk-on .hk-main b::after{transform:scaleX(1)}
+.hook .hk-it{opacity:0;transform:translateX(10px);transition:opacity .5s,transform .5s}
+.hook.hk-on .hk-it{opacity:1;transform:none}
+.hook.hk-on .hk-it+.hk-it{transition-delay:.15s}
+@media(prefers-reduced-motion:reduce){.hook .hk-main b::after,.hook .hk-it{transition:none}}
+</style>
+<script>
+(function(){function go(){var h=document.querySelector('.hook');if(!h||h.dataset.hk)return;h.dataset.hk=1;
+var rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function run(){if(h.classList.contains('hk-on'))return;h.classList.add('hk-on');if(rm)return;
+h.querySelectorAll('.hk-main b,.hk-it b').forEach(function(b){var n=b.firstChild;if(!n||n.nodeType!==3)return;var t=n.nodeValue,m=t.match(/^(\+?)([\d,]+)$/);if(!m)return;var end=+m[2].replace(/,/g,''),st=null,d=1100;
+function f(ts){st=st||ts;var k=Math.min((ts-st)/d,1),v=Math.round(end*(1-Math.pow(1-k,3)));n.nodeValue=m[1]+(m[2].indexOf(',')>-1?v.toLocaleString('en-AU'):v);if(k<1)requestAnimationFrame(f)}requestAnimationFrame(f)})}
+if('IntersectionObserver' in window){var o=new IntersectionObserver(function(e){if(e[0].isIntersecting){run();o.disconnect()}},{threshold:.4});o.observe(h)}
+setTimeout(function(){var r=h.getBoundingClientRect();if(r.top<innerHeight)run()},900);
+addEventListener('scroll',function c(){var r=h.getBoundingClientRect();if(r.top<innerHeight*.9){run();removeEventListener('scroll',c)}},{passive:true})}
+if(document.readyState!=='loading')go();else document.addEventListener('DOMContentLoaded',go)})();
+</script>
 <style id="lead-fit">.hero .lead,#home .lead{font-size:1.02rem!important;line-height:1.55!important;max-width:34rem!important;margin-top:1rem!important}.hero .acts,#home .acts{margin-top:1.4rem!important}@media(max-width:700px){.hero .lead,#home .lead{font-size:.95rem!important}}</style>
 <style id="hook-fix">
 .hook{display:block!important;width:fit-content;max-width:520px!important;margin-top:2.2rem!important;padding:1.1rem 1.4rem 1.2rem;background:var(--wh,#fff);border:3px double var(--blk,#111);border-radius:14px;box-shadow:0 10px 30px -18px rgba(0,0,0,.35);color:var(--mut);text-decoration:none;transition:transform .2s,box-shadow .2s}
